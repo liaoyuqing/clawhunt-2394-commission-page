@@ -1,4 +1,4 @@
-import { Card, Statistic } from "tdesign-react";
+import { Card } from "tdesign-react";
 import type { MonthSummary } from "../domain/commission";
 import { formatYuan } from "../domain/commission";
 
@@ -37,12 +37,6 @@ export default function StatCards({ summary, period }: StatCardsProps) {
           title={card.label}
           bordered
         >
-          <Statistic
-            value={card.cents / 100}
-            decimalPlaces={2}
-            prefix={card.cents < 0 ? "-" : ""}
-            color={card.cents < 0 ? "red" : card.key === "total" ? "blue" : "black"}
-          />
           <div
             className={"stat-card__value" + (card.cents < 0 ? " stat-card__value--neg" : "")}
             data-testid={`stat-value-${card.key}`}

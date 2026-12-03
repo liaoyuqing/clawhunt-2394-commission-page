@@ -150,3 +150,56 @@ describe("单笔提成计算过程详情页", () => {
     expect(amount.textContent).not.toContain("(");
   });
 });
+
+/**
+ * 数字卡回归：为什么这里没有 TDesign `Statistic`。
+ *
+ * 早期版本在每张数字卡里同时渲染了 <Statistic value={cents/100} decimalPlaces={2} prefix={cents<0?"-":""} />
+ * 与自定义的 `stat-card__value` 节点，实测造成两个买家可见的缺陷：
+ *   1) tdesign-react 的 getFormatValue 用 toLocaleString 已经自带减号，prefix 又补一个 span，
+ *      于是「本月扣回」渲染成 `--2,600.00`（负号叠加）；
+ *   2) 两个值节点并列，同一个数字被打印两遍（`42,000.0042,000.00`）。
+ * 修法是删掉 <Statistic>，只留承载 data-testid / data-amount-cents 的 formatYuan 节点。
+ * 下面这条用例把「删掉 Statistic」锁死：一旦有人为了「多用一点 TDesign」把它加回来就会变红。
+ */
+describe("数字卡的值节点唯一（负号不叠加、数字不重复打印）", () => {
+  it("每张卡只有一个带 data-amount-cents 的值节点，且值文本里的半角减号至多 1 个", async () => {
+    render(
+      <MemoryRouter initialEntries={["/commission/mine?state=sent"]}>
+        <Mine />
+      </MemoryRouter>,
+    );
+    await screen.findByTestId("record-table");
+
+    // 四张卡的值节点全局恰好 4 个，不多不少
+    expect(document.querySelectorAll('[data-testid^="stat-value-"]').length).toBe(4);
+
+    const expected: Record<string, string> = {
+      accrued: "42,000.00",
+      deducted: "-2,600.00",
+      total: "39,400.00",
+      carryover: "31,500.00",
+    };
+
+    for (const [key, text] of Object.entries(expected)) {
+      const card = screen.getByTestId(`stat-card-${key}`);
+      // 唯一性：卡片内带 data-amount-cents 的后代节点只有 1 个（并列两个值节点时会是 2）
+      expect(card.querySelectorAll("[data-amount-cents]").length).toBe(1);
+      // 不再有 TDesign Statistic：它的 prefix 会与 formatYuan 的减号叠加成双负号
+      expect(card.querySelector(".t-statistic")).toBeNull();
+
+      const value = screen.getByTestId(`stat-value-${key}`);
+      // 负号不叠加：半角减号数量 0 或 1，绝不允许 2
+      const minusCount = (value.textContent ?? "").split("-").length - 1;
+      expect(minusCount).toBeLessThanOrEqual(1);
+      // 数字只打印一次：整张卡的文本里这个金额字符串只出现 1 次
+      expect((card.textContent ?? "").split(text).length - 1).toBe(1);
+      // 文本与属性口径一致
+      expect(value.textContent).toBe(text);
+    }
+
+    // 扣回卡是负数，必须真的渲染出且只渲染一个半角减号
+    expect(screen.getByTestId("stat-value-deducted").textContent).toBe("-2,600.00");
+    expect(screen.getByTestId("stat-card-deducted").getAttribute("data-amount-cents")).toBe("-260000");
+  });
+});
