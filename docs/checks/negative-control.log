@@ -1,0 +1,76 @@
+# 反向对照日志（故意改坏 → 用例必须变红 → 还原 → 全绿）
+# 目的：证明 45 条用例不是空跑，确实能抓住本单的关键回归。
+# 工作目录：C:/tmp/v2394
+
+## 反向对照 1：让「只有已发送有按钮」的规则失效
+改动：src/domain/commission.ts 的 stateToActions 无条件返回 ['confirm','dispute']
+      （草稿 / 已确认 / 有异议 / 已审批 / 已锁定 也会出现按钮）
+
+运行命令：npx vitest run
+exit_code：1（预期失败）
+失败用例：
+  × domain/commission 纯函数 > stateToActions：只有「已发送」有按钮 > 六种状态的动作真值表 94ms
+  × AC1 月结单六种状态 × 按钮可见性（用例表） > 状态 draft 的按钮可见性与状态一致 535ms
+  × AC1 月结单六种状态 × 按钮可见性（用例表） > 状态 confirmed 的按钮可见性与状态一致 428ms
+  × AC1 月结单六种状态 × 按钮可见性（用例表） > 状态 disputed 的按钮可见性与状态一致 661ms
+  × AC1 月结单六种状态 × 按钮可见性（用例表） > 状态 approved 的按钮可见性与状态一致 507ms
+  × AC1 月结单六种状态 × 按钮可见性（用例表） > 状态 locked 的按钮可见性与状态一致 328ms
+  Tests  6 failed | 39 passed (45)
+
+## 反向对照 2：让「记录列表合计 = 顶部本月合计」失效
+改动：src/domain/commission.ts 的 sumByMonth 把 totalCents 固定为「已计提」（丢掉扣回）
+
+运行命令：npx vitest run
+exit_code：1（预期失败）
+失败用例：
+  × domain/commission 纯函数 > sumByMonth：顶部四个数字卡口径 > 当月（2026-12）四个数字卡与逐条记录手算一致 17ms
+  × domain/commission 纯函数 > sumByMonth：顶部四个数字卡口径 > 上月结转取上一期净额，且为负数余额（渲染必须带减号） 2ms
+  × domain/commission 纯函数 > sumByMonth：顶部四个数字卡口径 > 只汇总本人数据：换个 salesId 就是另一个人的口径，绝不串数 2ms
+  × domain/commission 纯函数 > sumByMonth：顶部四个数字卡口径 > 已计提 + 扣回 恒等于 本月合计 1ms
+  × domain/commission 纯函数 > stateToActions：只有「已发送」有按钮 > 六种状态的动作真值表 4ms
+  × AC1 月结单六种状态 × 按钮可见性（用例表） > 状态 draft 的按钮可见性与状态一致 858ms
+  × AC1 月结单六种状态 × 按钮可见性（用例表） > 状态 confirmed 的按钮可见性与状态一致 173ms
+  × AC1 月结单六种状态 × 按钮可见性（用例表） > 状态 disputed 的按钮可见性与状态一致 285ms
+  × AC1 月结单六种状态 × 按钮可见性（用例表） > 状态 approved 的按钮可见性与状态一致 208ms
+  × AC1 月结单六种状态 × 按钮可见性（用例表） > 状态 locked 的按钮可见性与状态一致 140ms
+  × AC3 记录列表金额合计 = 顶部本月合计（机器断言） > 2026-12：逐行金额相加等于顶部合计，且等于纯函数口径 119ms
+  × AC3 记录列表金额合计 = 顶部本月合计（机器断言） > 2026-11：逐行金额相加同样等于顶部合计 705ms
+  × AC3 记录列表金额合计 = 顶部本月合计（机器断言） > 顶部四张卡的数值互相对得上：已计提 + 扣回 = 合计 126ms
+  Tests  13 failed | 32 passed (45)
+
+## 反向对照 3：让「异议说明必填、≤500 字」失效
+改动：src/domain/commission.ts 的 validateReason 直接返回 valid:true（空说明也放行）
+
+运行命令：npx vitest run
+exit_code：1（预期失败）
+失败用例：
+  × domain/commission 纯函数 > sumByMonth：顶部四个数字卡口径 > 当月（2026-12）四个数字卡与逐条记录手算一致 33ms
+  × domain/commission 纯函数 > sumByMonth：顶部四个数字卡口径 > 上月结转取上一期净额，且为负数余额（渲染必须带减号） 2ms
+  × domain/commission 纯函数 > sumByMonth：顶部四个数字卡口径 > 只汇总本人数据：换个 salesId 就是另一个人的口径，绝不串数 3ms
+  × domain/commission 纯函数 > sumByMonth：顶部四个数字卡口径 > 已计提 + 扣回 恒等于 本月合计 2ms
+  × domain/commission 纯函数 > stateToActions：只有「已发送」有按钮 > 六种状态的动作真值表 7ms
+  × domain/commission 纯函数 > validateReason：异议说明 ≤500 字且不能为空 > 空说明不合法并给出提示 2ms
+  × domain/commission 纯函数 > validateReason：异议说明 ≤500 字且不能为空 > 全是空格也视为空 1ms
+  × 界面由 TDesign React 渲染（反向对照） > 按钮是真 <button class="t-button">：禁用态落在原生 disabled 属性上 231ms
+  × AC1 月结单六种状态 × 按钮可见性（用例表） > 状态 draft 的按钮可见性与状态一致 524ms
+  × AC1 月结单六种状态 × 按钮可见性（用例表） > 状态 confirmed 的按钮可见性与状态一致 184ms
+  × AC1 月结单六种状态 × 按钮可见性（用例表） > 状态 disputed 的按钮可见性与状态一致 136ms
+  × AC1 月结单六种状态 × 按钮可见性（用例表） > 状态 approved 的按钮可见性与状态一致 124ms
+  × AC1 月结单六种状态 × 按钮可见性（用例表） > 状态 locked 的按钮可见性与状态一致 121ms
+  × AC3 记录列表金额合计 = 顶部本月合计（机器断言） > 2026-12：逐行金额相加等于顶部合计，且等于纯函数口径 75ms
+  × AC3 记录列表金额合计 = 顶部本月合计（机器断言） > 2026-11：逐行金额相加同样等于顶部合计 443ms
+  × AC3 记录列表金额合计 = 顶部本月合计（机器断言） > 顶部四张卡的数值互相对得上：已计提 + 扣回 = 合计 93ms
+  × AC2 提出异议未填说明时无法提交 > 空说明：提交按钮 disabled + 红色提示可见 189ms
+  Tests  17 failed | 28 passed (45)
+
+## 还原并复跑
+三个改动全部按原样还原（src/domain/commission.ts 回到改动前内容），再跑一次：
+
+  ✓ tests/commission-domain.spec.ts (20 tests) 142ms
+  ✓ tests/tdesign-render.spec.tsx (8 tests) 1158ms
+  ✓ tests/mine-page.spec.tsx (17 tests) 2367ms
+  Test Files  3 passed (3)
+  Tests  45 passed (45)
+
+结论：三次反向对照均按预期变红、还原后全绿，说明 45 条用例对本单的三条关键规则
+（六状态按钮真值表 / 合计口径 / 异议说明校验）具备真实的拦截能力，不是空跑。

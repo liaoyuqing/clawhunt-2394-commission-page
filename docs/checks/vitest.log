@@ -1,0 +1,27 @@
+# 命令：npx vitest run
+# 工作目录：C:/tmp/v2394
+# exit_code：0
+# 运行时间(UTC)：2026-12-03T09:09:25.396Z
+# 末行摘要：Duration  71.79s (transform 19.94s, setup 3.44s, collect 85.79s, tests 8.61s, environment 10.09s, prepare 2.73s)
+# 关键汇总行：Test Files  3 passed (3) ; Tests  45 passed (45) ; Duration  71.79s (transform 19.94s, setup 3.44s, collect 85.79s, tests 8.61s, environment 10.09s, prepare 2.73s)
+# ------------------------------ 原始输出 ------------------------------
+
+ RUN  v3.2.7 C:/tmp/v2394
+
+ ✓ tests/commission-domain.spec.ts (20 tests) 91ms
+ ✓ tests/tdesign-render.spec.tsx (8 tests) 3239ms
+   ✓ 界面由 TDesign React 渲染（反向对照） > 月份切换器是 TDesign Select：容器有 .t-select，全页没有原生 <select>  685ms
+   ✓ 界面由 TDesign React 渲染（反向对照） > 记录列表是 TDesign Table：div.t-table 包着 table，且没有裸 table  923ms
+   ✓ 界面由 TDesign React 渲染（反向对照） > 状态标签是 TDesign Tag：.t-tag 存在，页面上没有裸自定义标签  329ms
+   ✓ 界面由 TDesign React 渲染（反向对照） > 规则说明是 TDesign Drawer：.t-drawer 存在  412ms
+   ✓ 单笔提成计算过程详情页 > 展示四步计算过程与命中规则  309ms
+ ✓ tests/mine-page.spec.tsx (17 tests) 5279ms
+   ✓ AC1 月结单六种状态 × 按钮可见性（用例表） > 状态 draft 的按钮可见性与状态一致  1099ms
+   ✓ AC1 月结单六种状态 × 按钮可见性（用例表） > 状态 sent 的按钮可见性与状态一致  655ms
+   ✓ AC3 记录列表金额合计 = 顶部本月合计（机器断言） > 2026-11：逐行金额相加同样等于顶部合计  960ms
+
+ Test Files  3 passed (3)
+      Tests  45 passed (45)
+   Start at  17:09:32
+   Duration  71.79s (transform 19.94s, setup 3.44s, collect 85.79s, tests 8.61s, environment 10.09s, prepare 2.73s)
+

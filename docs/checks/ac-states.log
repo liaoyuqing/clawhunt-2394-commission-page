@@ -1,0 +1,21 @@
+# AC 逐条状态断言日志（由 scripts/screenshot.mjs 截图时同步抓取真实 DOM 生成）
+# 字段：AC | 状态项 | 期望值 | 实测值 | 证据文件
+AC=AC1 | 状态项=月结单状态 draft(草稿) 的按钮可见性 | 期望值=无按钮 | 实测值=两个按钮均不可见 | 证据文件=docs/screenshots/ac1-state-draft.png
+AC=AC1 | 状态项=月结单状态标签文案 | 期望值=草稿 | 实测值=草稿 | 证据文件=docs/screenshots/ac1-state-draft.png
+AC=AC1 | 状态项=月结单状态 sent(已发送) 的按钮可见性 | 期望值=有「确认无误」与「提出异议」两个按钮 | 实测值=两个按钮均可见 | 证据文件=docs/screenshots/ac1-state-sent.png
+AC=AC1 | 状态项=月结单状态标签文案 | 期望值=已发送 | 实测值=已发送 | 证据文件=docs/screenshots/ac1-state-sent.png
+AC=AC1 | 状态项=月结单状态 confirmed(已确认) 的按钮可见性 | 期望值=无按钮 | 实测值=两个按钮均不可见 | 证据文件=docs/screenshots/ac1-state-confirmed.png
+AC=AC1 | 状态项=月结单状态标签文案 | 期望值=已确认 | 实测值=已确认 | 证据文件=docs/screenshots/ac1-state-confirmed.png
+AC=AC1 | 状态项=月结单状态 disputed(有异议) 的按钮可见性 | 期望值=无按钮 | 实测值=两个按钮均不可见 | 证据文件=docs/screenshots/ac1-state-disputed.png
+AC=AC1 | 状态项=月结单状态标签文案 | 期望值=有异议 | 实测值=有异议 | 证据文件=docs/screenshots/ac1-state-disputed.png
+AC=AC1 | 状态项=月结单状态 approved(已审批) 的按钮可见性 | 期望值=无按钮 | 实测值=两个按钮均不可见 | 证据文件=docs/screenshots/ac1-state-approved.png
+AC=AC1 | 状态项=月结单状态标签文案 | 期望值=已审批 | 实测值=已审批 | 证据文件=docs/screenshots/ac1-state-approved.png
+AC=AC1 | 状态项=月结单状态 locked(已锁定) 的按钮可见性 | 期望值=无按钮 | 实测值=两个按钮均不可见 | 证据文件=docs/screenshots/ac1-state-locked.png
+AC=AC1 | 状态项=月结单状态标签文案 | 期望值=已锁定 | 实测值=已锁定 | 证据文件=docs/screenshots/ac1-state-locked.png
+AC=AC2 | 状态项=未填说明时提交按钮 disabled | 期望值=true | 实测值=true | 证据文件=docs/screenshots/ac2-dispute-empty-reason.png
+AC=AC2 | 状态项=未填说明时的提示文案 | 期望值=请填写异议说明后再提交 | 实测值=请填写异议说明后再提交 | 证据文件=docs/screenshots/ac2-dispute-empty-reason.png
+AC=AC3 | 状态项=记录列表金额合计（分） | 期望值=3940000 | 实测值=3940000 | 证据文件=docs/screenshots/ac3-total-matches-list.png
+AC=AC3 | 状态项=列表合计是否等于顶部本月合计 | 期望值=true | 实测值=true | 证据文件=docs/screenshots/ac3-total-matches-list.png
+AC=AC3 | 状态项=列表行数 | 期望值=5 | 实测值=5 | 证据文件=docs/screenshots/ac3-total-matches-list.png
+AC=附加 | 状态项=规则说明分组（按交易类型） | 期望值=新签会员/续签会员/退费扣回/增值服务 | 实测值=rule-group-新签会员,rule-group-续签会员,rule-group-退费扣回,rule-group-增值服务 | 证据文件=docs/screenshots/extra-rule-drawer.png
+AC=附加 | 状态项=单笔计算过程步骤数 | 期望值=4 | 实测值=4 | 证据文件=docs/screenshots/extra-detail-steps.png

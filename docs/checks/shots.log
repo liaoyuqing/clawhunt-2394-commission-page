@@ -1,0 +1,18 @@
+# 命令：node scripts/screenshot.mjs
+# 工作目录：C:/tmp/v2394
+# exit_code：0
+# 运行时间(UTC)：2026-12-03T09:11:39.391Z
+# 末行摘要：DONE shots=10 failures=0
+# 关键汇总行：(无)
+# ------------------------------ 原始输出 ------------------------------
+SHOT ac1-state-draft state=draft label=草稿 confirm=false dispute=false
+SHOT ac1-state-sent state=sent label=已发送 confirm=true dispute=true
+SHOT ac1-state-confirmed state=confirmed label=已确认 confirm=false dispute=false
+SHOT ac1-state-disputed state=disputed label=有异议 confirm=false dispute=false
+SHOT ac1-state-approved state=approved label=已审批 confirm=false dispute=false
+SHOT ac1-state-locked state=locked label=已锁定 confirm=false dispute=false
+SHOT ac2-dispute-empty-reason disabled=true error=请填写异议说明后再提交
+SHOT ac3-total-matches-list listSum=3940000 cardTotal=3940000 match=true rows=5
+SHOT extra-rule-drawer groups=4 rules=4
+SHOT extra-detail-steps steps=4 amount=18,600.00
+DONE shots=10 failures=0

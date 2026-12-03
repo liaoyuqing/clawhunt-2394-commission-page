@@ -1,0 +1,302 @@
+/* 我的提成页样式（工作台风格：浅灰底、白色卡片、紧凑信息密度）。 */
+:root {
+  --cf-bg: #f3f3f3;
+  --cf-card: #ffffff;
+  --cf-border: #e7e7e7;
+  --cf-text: #181818;
+  --cf-muted: #8b8b8b;
+  --cf-blue: #0052d9;
+  --cf-red: #d54941;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cf-bg);
+  color: var(--cf-text);
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+}
+
+.page {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px 28px 48px;
+}
+
+.page__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.page__title {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.page__subtitle {
+  margin: 0;
+  color: var(--cf-muted);
+  font-size: 13px;
+}
+
+.page__head-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page__loading {
+  color: var(--cf-muted);
+  padding: 8px 0 16px;
+}
+
+/* 顶部四个数字卡 */
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat-card .t-card__header {
+  font-weight: 500;
+  color: var(--cf-muted);
+}
+
+.stat-card__value {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+.stat-card__value--neg {
+  color: var(--cf-red);
+}
+
+.stat-card__hint {
+  color: var(--cf-muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* 月份切换器 */
+.month-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.month-picker__label {
+  color: var(--cf-muted);
+}
+
+.month-picker__select {
+  width: 140px;
+}
+
+/* 月结单区 */
+.settlement-panel {
+  background: var(--cf-card);
+  border: 1px solid var(--cf-border);
+  border-radius: 6px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+}
+
+.settlement-panel__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.settlement-panel__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.settlement-panel__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin: 0 0 14px;
+}
+
+.settlement-panel__meta-item dt {
+  color: var(--cf-muted);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.settlement-panel__meta-item dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.settlement-panel__reason {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  background: #fff7e8;
+  border-left: 3px solid #e37318;
+  color: #7a4a00;
+}
+
+.settlement-panel__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.settlement-panel__no-action {
+  color: var(--cf-muted);
+  font-size: 13px;
+}
+
+/* 记录列表 */
+.records {
+  background: var(--cf-card);
+  border: 1px solid var(--cf-border);
+  border-radius: 6px;
+  padding: 18px 22px 22px;
+}
+
+.records__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.records__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.records__summary {
+  color: var(--cf-muted);
+  font-size: 13px;
+}
+
+.record-amount {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.record-amount--neg {
+  color: var(--cf-red);
+}
+
+/* 规则说明抽屉 */
+.rule-group {
+  margin-bottom: 20px;
+}
+
+.rule-group__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.rule-item {
+  border-left: 3px solid #dbe6f7;
+  padding: 6px 0 6px 12px;
+  margin-bottom: 14px;
+}
+
+.rule-item__title {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rule-item__text {
+  margin: 0;
+  color: #4b4b4b;
+  line-height: 1.7;
+}
+
+.rule-item__meta {
+  margin: 4px 0 0;
+  color: var(--cf-muted);
+  font-size: 12px;
+}
+
+.rule-drawer__empty {
+  color: var(--cf-muted);
+}
+
+/* 异议表单 */
+.dispute-form__label {
+  margin: 0 0 8px;
+  color: var(--cf-muted);
+}
+
+.dispute-form__counter {
+  margin-top: 6px;
+  text-align: right;
+  color: var(--cf-muted);
+  font-size: 12px;
+}
+
+.dispute-form__error {
+  margin: 8px 0 0;
+  color: var(--cf-red);
+  font-size: 13px;
+}
+
+/* 详情页 */
+.detail-card,
+.detail-steps,
+.detail-rule {
+  background: var(--cf-card);
+  border: 1px solid var(--cf-border);
+  border-radius: 6px;
+  padding: 18px 22px;
+  margin-bottom: 18px;
+}
+
+.detail-steps__title {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.detail-steps__list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.detail-step {
+  margin-bottom: 10px;
+}
+
+.detail-step__label {
+  display: inline-block;
+  min-width: 170px;
+  font-weight: 500;
+}
+
+.detail-step__detail {
+  color: #4b4b4b;
+}
+
+.detail-rule__text {
+  margin: 0;
+  color: #4b4b4b;
+  line-height: 1.7;
+}
