@@ -18,7 +18,7 @@ src/
   domain/commission.ts          域纯函数：sumByMonth / workdaysRemaining / stateToActions / validateReason / groupRulesForSales / formatYuan
   api/mock.ts                   接口桩：记录 / 月结单 / 规则行 / 单笔详情
   components/
-    StatCards.tsx               顶部四个数字卡（TDesign Card + Statistic）
+    StatCards.tsx               顶部四个数字卡（TDesign Card；值节点用 formatYuan，不叠 Statistic）
     MonthPicker.tsx             月份切换器（TDesign Select）
     RecordTable.tsx             提成记录列表（TDesign Table）
     SettlementPanel.tsx         月结单区：状态标签 + 倒计时 + 确认/异议（TDesign Tag/Button/Dialog/Textarea）
@@ -31,7 +31,7 @@ src/
 tests/
   commission-domain.spec.ts     域纯函数单测（20 条）
   mine-page.spec.tsx            页面组件测试（17 条，含 AC1 状态用例表 / AC2 / AC3）
-  tdesign-render.spec.tsx       TDesign 反向对照 + 详情页（8 条）
+  tdesign-render.spec.tsx       TDesign 反向对照 + 详情页 + 数字卡回归（9 条）
   tdesign-helpers.ts            TDesign Select 的真实交互辅助
   setup.ts                      jsdom 环境准备
 scripts/
@@ -47,7 +47,7 @@ docs/
 npm install
 npm run dev        # 开发服务器（端口 5194）
 npm run typecheck  # tsc --noEmit
-npm test           # vitest run（45 条用例）
+npm test           # vitest run（46 条用例）
 npm run build      # tsc --noEmit && vite build，产物在 dist/
 npm run preview    # 预览构建产物（端口 4194）
 npm run shots      # Playwright 截图 + DOM 事实抓取（需先 build）
@@ -56,7 +56,7 @@ npm run shots      # Playwright 截图 + DOM 事实抓取（需先 build）
 预期输出：
 
 - `npm run typecheck` → 无输出，退出码 0
-- `npm test` → `Test Files 3 passed (3)` / `Tests 45 passed (45)`
+- `npm test` → `Test Files 3 passed (3)` / `Tests 46 passed (46)`
 - `npm run build` → `✓ built in xx s`，产出 `dist/index.html` 与 `dist/assets/*`
 - `npm run shots` → `DONE shots=10 failures=0`，写出 `docs/screenshots/*.png` 与 `docs/checks/browser-checks.json`
 
@@ -118,7 +118,7 @@ mock 里 `RULE-LEAD-009` 只对「招商主管」生效，本人角色为「渠�
 ## 5. 证据
 
 - `docs/checks/typecheck.log` —— `npx tsc --noEmit`，exit_code 0
-- `docs/checks/vitest.log` —— `npx vitest run`，45 条全绿
+- `docs/checks/vitest.log` —— `npx vitest run`，46 条全绿
 - `docs/checks/build.log` —— `npx vite build`，exit_code 0
 - `docs/checks/shots.log` —— `node scripts/screenshot.mjs`，`DONE shots=10 failures=0`
 - `docs/checks/ac-states.log` —— 截图时同步抓的 AC 逐条状态断言（AC / 状态项 / 期望值 / 实测值 / 证据文件）
