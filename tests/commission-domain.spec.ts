@@ -29,13 +29,16 @@ describe("domain/commission 纯函数", () => {
       expect(summary.recordCount).toBe(5);
     });
 
-    it("上月结转取上一期净额，且为负数余额（渲染必须带减号）", () => {
+    it("上月结转取上一期净额，本版为负数余额（渲染必须带减号）", () => {
       const summary = sumByMonth(MOCK_RECORDS, "2026-12", CURRENT_SALES_ID);
-      // 上月 4 条：+2100000 +1500000 -900000 +450000 = 3150000
-      expect(summary.carryOverCents).toBe(3150000);
+      // 上月 4 条：+2100000 +1500000 -900000 -4800000 = -2100000（净赤字 → 负余额）
+      expect(summary.carryOverCents).toBe(-2100000);
+      expect(summary.carryOverCents).toBeLessThan(0);
       const nov = sumByMonth(MOCK_RECORDS, "2026-11", CURRENT_SALES_ID);
-      // 11 月自身的合计也是 3150000（结转口径＝上期合计）
-      expect(nov.totalCents).toBe(3150000);
+      // 结转口径＝上期合计，本期 11 月自身也是 -2100000
+      expect(nov.totalCents).toBe(-2100000);
+      expect(nov.accruedCents).toBe(3600000);
+      expect(nov.deductedCents).toBe(-5700000);
       // 构造一个负结转场景：只看 2026-12 时，结转来自 11 月
       const negative = sumByMonth(
         MOCK_RECORDS.filter((r) => r.period === "2026-12"),

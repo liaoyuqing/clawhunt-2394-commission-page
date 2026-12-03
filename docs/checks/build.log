@@ -1,9 +1,9 @@
 # 命令：npx vite build
 # 工作目录：C:/tmp/v2394
 # exit_code：0
-# 运行时间(UTC)：2026-12-03T10:40:45.242Z
-# 末行摘要：✓ built in 23.36s
-# 关键汇总行：✓ 3913 modules transformed. ; ✓ built in 23.36s
+# 运行时间(UTC)：2026-12-03T11:20:49.584Z
+# 末行摘要：✓ built in 22.86s
+# 关键汇总行：✓ 3913 modules transformed. ; ✓ built in 22.86s
 # ------------------------------ 原始输出 ------------------------------
 vite v7.3.8 building client environment for production...
 transforming...
@@ -12,5 +12,5 @@ rendering chunks...
 computing gzip size...
 dist/index.html                   0.42 kB │ gzip:   0.31 kB
 dist/assets/index-DhIu7Sgu.css  213.24 kB │ gzip:  23.22 kB
-dist/assets/index-D2ah4j63.js   723.25 kB │ gzip: 224.11 kB
-✓ built in 23.36s
+dist/assets/index-zGhJ7uYQ.js   723.26 kB │ gzip: 224.11 kB
+✓ built in 22.86s

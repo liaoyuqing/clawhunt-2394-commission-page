@@ -1,19 +1,19 @@
 # 命令：npx vitest run
 # 工作目录：C:/tmp/v2394
 # exit_code：0
-# 运行时间(UTC)：2026-12-03T10:40:21.312Z
-# 末行摘要：Duration  21.39s (transform 8.26s, setup 432ms, collect 33.49s, tests 2.34s, environment 1.10s, prepare 232ms)
-# 关键汇总行：Test  Files  3  passed  (3) ; Tests  46  passed  (46) ; Duration  21.39s  (transform  8.26s,  setup  432ms,  collect  33.49s,  tests  2.34s,  environment  1.10s,  prepare  232ms)
+# 运行时间(UTC)：2026-12-03T11:20:24.051Z
+# 末行摘要：Duration  22.98s (transform 8.61s, setup 810ms, collect 36.01s, tests 2.16s, environment 2.07s, prepare 272ms)
+# 关键汇总行：Test  Files  3  passed  (3) ; Tests  46  passed  (46) ; Duration  22.98s  (transform  8.61s,  setup  810ms,  collect  36.01s,  tests  2.16s,  environment  2.07s,  prepare  272ms)
 # ------------------------------ 原始输出 ------------------------------
 
  RUN  v3.2.7 C:/tmp/v2394
 
- ✓ tests/commission-domain.spec.ts (20 tests) 14ms
- ✓ tests/tdesign-render.spec.tsx (9 tests) 793ms
- ✓ tests/mine-page.spec.tsx (17 tests) 1532ms
+ ✓ tests/commission-domain.spec.ts (20 tests) 42ms
+ ✓ tests/tdesign-render.spec.tsx (9 tests) 745ms
+ ✓ tests/mine-page.spec.tsx (17 tests) 1378ms
 
  Test Files  3 passed (3)
       Tests  46 passed (46)
-   Start at  18:40:22
-   Duration  21.39s (transform 8.26s, setup 432ms, collect 33.49s, tests 2.34s, environment 1.10s, prepare 232ms)
+   Start at  19:20:25
+   Duration  22.98s (transform 8.61s, setup 810ms, collect 36.01s, tests 2.16s, environment 2.07s, prepare 272ms)
 

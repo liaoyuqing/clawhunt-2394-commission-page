@@ -178,7 +178,7 @@ describe("数字卡的值节点唯一（负号不叠加、数字不重复打印�
       accrued: "42,000.00",
       deducted: "-2,600.00",
       total: "39,400.00",
-      carryover: "31,500.00",
+      carryover: "-21,000.00",
     };
 
     for (const [key, text] of Object.entries(expected)) {
@@ -201,5 +201,9 @@ describe("数字卡的值节点唯一（负号不叠加、数字不重复打印�
     // 扣回卡是负数，必须真的渲染出且只渲染一个半角减号
     expect(screen.getByTestId("stat-value-deducted").textContent).toBe("-2,600.00");
     expect(screen.getByTestId("stat-card-deducted").getAttribute("data-amount-cents")).toBe("-260000");
+    // 上月结转：本版 11 月净额 -2,100,000 分，负余额必须真的渲染成 -21,000.00（单个半角减号）
+    expect(screen.getByTestId("stat-value-carryover").textContent).toBe("-21,000.00");
+    expect(screen.getByTestId("stat-card-carryover").getAttribute("data-amount-cents")).toBe("-2100000");
+    expect(screen.getByTestId("stat-value-carryover").textContent?.startsWith("-")).toBe(true);
   });
 });
